@@ -1,19 +1,31 @@
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
+import ProductDetails from "./pages/ProductDetails";
+import { useCart } from "./context/CartContext";
 
 function App() {
+  const { cart } = useCart();
+  const cartCount = cart.reduce((total, item) => total + item.qty, 0);
+
   return (
     <BrowserRouter>
-      <nav style={{ marginBottom: 20 }}>
-        <Link to="/" style={{ marginRight: 10 }}>Home</Link>
-        <Link to="/cart">Cart</Link>
-      </nav>
+      <header className="site-header">
+        <Link className="brand" to="/">Flipkart Lite</Link>
+        <nav aria-label="Main navigation">
+          <Link to="/">Products</Link>
+          <Link to="/cart">Cart ({cartCount})</Link>
+        </nav>
+      </header>
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/cart" element={<Cart />} />
-      </Routes>
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="*" element={<h2>Page not found</h2>} />
+        </Routes>
+      </main>
     </BrowserRouter>
   );
 }
