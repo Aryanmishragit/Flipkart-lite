@@ -5,21 +5,20 @@ function ProductCard({ product }) {
   const { addToCart } = useCart();
 
   return (
-    <div style={{ border: "1px solid #ccc", padding: 10, margin: 10 }}>
-      <Link to={`/product/${product.id}`} style={{ textDecoration: "none", color: "inherit" }}>
-        <img
-          src={product.image}
-          alt={product.title}
-          style={{ width: 150, display: "block" }}
-        />
-        <h3>{product.title}</h3>
-        <p>₹ {product.price}</p>
+    <article className="product-card">
+      <Link className="product-link" to={`/product/${product.id}`}>
+        <img src={product.image} alt={product.title} loading="lazy" />
+        <div className="product-info">
+          <h2>{product.title}</h2>
+          {product.category && <p className="product-category">{product.category}</p>}
+          <p className="product-price">₹ {product.price}</p>
+        </div>
       </Link>
 
-      <button onClick={() => addToCart(product)}>
-        Add to Cart
+      <button type="button" onClick={() => addToCart(product)}>
+        Add to cart
       </button>
-    </div>
+    </article>
   );
 }
 
