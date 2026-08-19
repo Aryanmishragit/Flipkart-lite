@@ -1,16 +1,18 @@
 # Flipkart Lite
 
-A responsive e-commerce frontend built with React and Vite. This project focuses on reusable components, client-side routing, and persistent cart state.
+A responsive e-commerce frontend built with React and Vite. The project demonstrates reusable components, client-side routing, searchable product discovery, and persistent cart state.
 
 ## Features
 
-- Product catalogue rendered from local product data
-- Product detail pages
+- Responsive product catalogue
+- Product search by name or category
+- Product detail pages with route-based navigation
 - Add products to cart
 - Increase and decrease cart quantities
 - Cart persistence with `localStorage`
-- Client-side routing with React Router
-- ESLint-based code quality checks
+- Shared cart state with React Context
+- Accessible navigation and semantic product cards
+- ESLint checks and automated CI build validation
 
 ## Tech Stack
 
@@ -19,6 +21,7 @@ A responsive e-commerce frontend built with React and Vite. This project focuses
 - Vite
 - JavaScript (ES modules)
 - CSS
+- GitHub Actions
 
 ## Project Structure
 
@@ -26,9 +29,9 @@ A responsive e-commerce frontend built with React and Vite. This project focuses
 src/
 ├── components/   # Reusable UI components
 ├── context/      # Shared cart state
-├── data/         # Product data
+├── data/         # Product catalogue
 ├── pages/        # Route-level pages
-├── App.jsx       # Application routes
+├── App.jsx       # Application routes and navigation
 └── main.jsx      # Application entry point
 ```
 
@@ -36,7 +39,7 @@ src/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20+
 - npm
 
 ### Install
@@ -65,16 +68,17 @@ npm run lint
 
 ## Engineering Notes
 
-The application keeps cart state in a React Context so product and cart pages can share the same state without prop drilling. Cart state is synchronized to `localStorage` so it survives page refreshes.
+Cart state is managed with React Context so product and cart pages share state without prop drilling. The state is synchronized to `localStorage`, allowing the cart to survive page refreshes.
+
+The GitHub Actions workflow runs dependency installation, linting, and a production Vite build on pull requests and pushes to `main`.
 
 ## Roadmap
 
-- Add search and category filtering
-- Add responsive product-grid styling
-- Add loading and error states
-- Add automated component tests
-- Connect the catalogue to a backend/API
-- Add a production deployment workflow
+- Add category filters and sorting
+- Add automated component and integration tests
+- Replace local product data with a backend/API
+- Add authentication and order history
+- Add production deployment
 
 ## Author
 
